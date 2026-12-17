@@ -113,15 +113,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav li a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--lemon);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav li a:hover{animation:wiggle .5s}
 .nav li a:hover::after,.nav li a.on::after{transform:scaleX(1)}
-.right{justify-self:end;display:flex;align-items:center;gap:16px}
-.clock{font-size:.75rem;display:flex;align-items:center;gap:8px}
-.snd{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 9px;font-size:.72rem;font-weight:500;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s;box-shadow:2px 2px 0 var(--ink)}
+.snd{position:fixed;left:16px;bottom:58px;z-index:60;display:inline-flex;align-items:center;gap:7px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 9px;font-size:.72rem;font-weight:500;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s;box-shadow:2px 2px 0 var(--ink)}
 .snd svg{width:18px;height:18px}
 .snd:hover{transform:translate(-1px,-1px) rotate(-2deg);background:var(--lemon)}
 .snd .x{display:none}.snd.muted .x{display:block}.snd.muted .w,.snd.idle .w{display:none}.snd.idle .x{display:none}
 .snd.idle{animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:2px 2px 0 var(--ink),0 0 0 0 rgba(230,232,79,0)}50%{box-shadow:2px 2px 0 var(--ink),0 0 0 6px rgba(230,232,79,.8)}}
-.clock i{width:8px;height:8px;background:var(--green);display:inline-block;animation:blink 2s steps(1) infinite}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(-1px)}75%{transform:rotate(3deg) translateY(-1px)}}
 
 /* ============ sections ============ */
@@ -170,13 +167,10 @@ button.box-b:hover{background:var(--lemon)}
 .photo{position:relative;justify-self:center;width:min(100%,470px);transform:rotate(-2.2deg)}
 .photo .card{background:var(--paper2);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--green);padding:14px 14px 46px;position:relative}
 .photo .engr{position:relative;overflow:hidden;background:#dfe8d2;aspect-ratio:1}
-.photo .engr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(31,90,63,.18) 0 1px,transparent 1px 5px);z-index:1;mix-blend-mode:multiply}
 .photo .engr img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;position:relative}
 .photo .cap{position:absolute;bottom:12px;left:16px;right:16px;font-size:.7rem;display:flex;justify-content:space-between;letter-spacing:.08em;text-transform:uppercase}
 .tape{position:absolute;width:96px;height:28px;background:rgba(230,232,79,.82);border:1.5px solid rgba(22,21,15,.35);z-index:3}
 .tape.a{top:-14px;left:12%;transform:rotate(-7deg)}.tape.b{top:-12px;right:8%;transform:rotate(9deg)}
-.photo .note{left:2%;bottom:-46px;font-size:clamp(1.5rem,3vw,2.1rem);transform:rotate(-5deg)}
-.photo .arrow{left:14%;bottom:7%;width:34%;height:30%}
 .about .copy .h2{margin:12px 0 22px}
 .about .copy p{max-width:60ch}
 .about .copy p+p{margin-top:14px}
@@ -185,9 +179,11 @@ button.box-b:hover{background:var(--lemon)}
 .tags li{border:2px solid var(--ink);padding:8px 18px;font-size:.82rem;line-height:1.4;background:var(--white);border-radius:255px 18px 225px 22px/22px 225px 18px 255px;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s;cursor:default}
 .tags li:nth-child(3n){border-radius:18px 255px 20px 225px/225px 20px 255px 18px;transform:rotate(-1.4deg)}
 .tags li:nth-child(3n+1){transform:rotate(1.2deg)}
-.tags li:nth-child(5n){background:var(--lemon)}
+.tags li.y{background:var(--lemon)}
+.tags li.g{background:var(--green);color:var(--white)}
 .tags li.soft{border-style:dashed;background:transparent}
 .tags li:hover{animation:wiggle .5s;background:var(--green);color:var(--white);border-color:var(--ink)}
+.tags li.g:hover{background:var(--ink)}
 
 .parc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,70px)}
 .tl{list-style:none;border-left:2px dashed var(--ink);margin-left:8px;padding-left:28px;display:grid;gap:30px}
@@ -230,7 +226,8 @@ button.box-b:hover{background:var(--lemon)}
 .folder:active .fd{transform:scale(.96)}
 .lbl{display:inline-block;margin-top:12px;font-size:.74rem;line-height:1.3;padding:2px 8px;max-width:100%;border:1.5px solid transparent}
 .folder:hover .lbl,.folder:focus-visible .lbl{background:var(--ink);color:var(--paper)}
-.lbl small{display:block;font-size:.62rem;opacity:.7}
+.lbl small{display:block;font-size:.62rem;opacity:.85;margin-top:2px;color:var(--green);font-weight:500}
+.folder:hover .lbl small,.folder:focus-visible .lbl small{color:var(--lemon)}
 .folder.hint-me .fd .prev{animation:peek 2.4s ease-in-out 1}
 @keyframes peek{0%,100%{transform:translateY(6%) rotate(-1.5deg)}40%,60%{transform:translateY(-20%) rotate(2deg)}}
 
@@ -267,16 +264,13 @@ button.box-b:hover{background:var(--lemon)}
 /* ============ contact ============ */
 .contact{text-align:center;padding-bottom:clamp(44px,6vw,70px);overflow:hidden}
 .contact .h2{margin:14px auto 30px;max-width:12ch}
-.contact .btn{font-size:1.05rem;padding:17px 36px}
-.clinks{display:flex;justify-content:center;flex-wrap:wrap;gap:20px clamp(24px,5vw,60px);margin-top:38px;font-size:1.02rem}
-.clinks a{position:relative;z-index:0;text-decoration:none;display:inline-block;padding-bottom:12px;transition:transform .25s}
-.clinks a:hover{animation:wiggle .5s}
-.clinks .draw{left:-2%;width:104%;bottom:0;height:12px}
+.cpills{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:6px}
+.cpills .btn{font-size:.95rem;padding:14px 28px}
 .plane{position:absolute;left:8%;top:22%;width:clamp(70px,11vw,150px);animation:float 5s ease-in-out infinite}
 .plane *{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .plane .y{stroke:var(--lemon);stroke-width:4}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(-3deg)}}
-footer{border-top:2px solid var(--ink);padding:16px 0 70px;font-size:.74rem}
+footer{border-top:2px solid var(--ink);padding:16px 0 112px;font-size:.74rem}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* ============ progression ============ */
@@ -295,6 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pw-visuel img{width:100%;height:auto}
 .pw-cat{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .pw h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1;margin:8px 0 4px}
+.pw .hash{margin-top:10px;font-size:.78rem;font-weight:700;color:var(--green)}
 .pw .sous{font-style:italic;font-family:var(--serif);font-size:1.4rem;opacity:.8}
 .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:20px 0;padding:14px 0;border-block:2px dashed var(--ink);font-size:.8rem}
 .meta b{display:block;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;font-weight:500}
@@ -323,7 +318,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media (max-width:900px){
   .about,.parc,.lettre-wrap{grid-template-columns:1fr}
   .edu{grid-template-columns:1fr}
-  .photo{width:min(100%,380px);margin-bottom:56px}
+  .photo{width:min(100%,380px)}
   .photo .note{left:2%;bottom:-6%}
   .folders{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pal-body{grid-template-columns:repeat(5,1fr);padding:10px}
@@ -334,8 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .nav .in{grid-template-columns:1fr auto;grid-template-rows:auto auto;height:auto;padding:8px 0 6px;row-gap:2px}
   .nav nav{grid-column:1/-1;grid-row:2}
   .nav ul{justify-content:space-between;font-size:.68rem;gap:6px;white-space:nowrap}
-  .clock{display:none}
-  .snd span{display:none}.snd{padding:3px 7px}
+  .snd{left:8px;bottom:50px}
   .logo{font-size:1.6rem}
   .nav .lg{display:none}
   .hero{padding-top:calc(var(--bar) + 26px)}
@@ -344,7 +338,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .hint.note{left:22%!important;top:80%!important}
   svg.hint{display:none}
   .folders{gap:26px 8px}
-  .lbl{font-size:.64rem;padding:1px 4px}.lbl small{display:none}
+  .lbl{font-size:.64rem;padding:1px 3px}.lbl small{font-size:.52rem;line-height:1.25}
   .fd .prev{border-width:1.5px}
   .pal-body{grid-template-columns:repeat(5,1fr);padding:8px 8px}
   .tool{padding:3px}
@@ -397,13 +391,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <li><a href="#contact">contact</a></li>
       </ul>
     </nav>
-    <div class="right">
-      <span class="clock" aria-hidden="true"><i></i><span id="clock">Challans</span></span>
-      <button class="snd idle" id="snd" type="button" aria-pressed="false" aria-label="Musique d'ambiance : activer ou couper le son">
-        <svg viewBox="0 0 20 20" fill="none" stroke="#16150f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="#e6e84f"/><path class="w" d="M13 7.5a3.6 3.6 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/><path class="x" d="M13 7l5 6M18 7l-5 6"/></svg>
-        <span id="sndt">musique</span>
-      </button>
-    </div>
   </div>
 </header>
 
@@ -414,7 +401,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <div class="stage">
     <a class="pill" href="#portfolio" aria-label="Aller à mes projets">
       <svg viewBox="0 0 24 24" fill="none" stroke="#16150f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-      louan connan portfolio<span class="kbd">⏎</span>
+      Louan Connan<span class="kbd">⏎</span>
     </a>
     <p class="hello">Bienvenue sur mon</p>
     <h1 class="pf" aria-label="Portfolio"><span aria-hidden="true">P</span><span aria-hidden="true">o</span><span aria-hidden="true">r</span><span aria-hidden="true">t</span><span aria-hidden="true">f</span><span aria-hidden="true">o</span><span aria-hidden="true">l</span><span aria-hidden="true">i</span><span aria-hidden="true">o</span>
@@ -439,11 +426,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <div class="photo rv">
         <div class="card">
           <span class="tape a"></span><span class="tape b"></span>
-          <div class="engr"><img src="assets/portrait-halftone.png" alt="Portrait de Louan Connan en trame de points vert" width="720" height="720" loading="lazy"></div>
+          <div class="engr"><img src="assets/portrait-gravure.png" alt="Portrait de Louan Connan en gravure monochrome verte" width="720" height="720" loading="lazy"></div>
           <div class="cap"><span>Louan C.</span><span>Challans · 2026</span></div>
         </div>
-        <span class="note">ça c'est moi</span>
-        <svg class="arrow dw pre" viewBox="0 0 120 80" aria-hidden="true"><path d="M6 66 C 30 76, 78 66, 104 16 M104 16 L92 28 M104 16 L112 31"/></svg>
       </div>
       <div class="copy">
         <p class="label rv">/à propos de moi</p>
@@ -456,19 +441,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="skills">
       <p class="label rv">/mes compétences</p>
       <ul class="tags rv d1" aria-label="Compétences">
-        <li>Élaboration et déploiement du plan de communication</li>
-        <li>Rédaction de cahiers des charges et de briefs créatifs</li>
-        <li>Pilotage de projets : rétroplanning, coordination, suivi</li>
-        <li>Gestion et suivi budgétaire</li>
+        <li class="y">Élaboration et déploiement du plan de communication</li>
         <li>Consultation, sélection et suivi des prestataires</li>
-        <li>Conception et pilotage de campagnes de communication nationales</li>
+        <li class="g">Conception de supports graphiques, print et digital</li>
         <li>Organisation d'événements internes (convention réseau, séminaires) et nationaux</li>
-        <li>Conception de stands et d'expériences client sur des salons et événements nationaux</li>
+        <li class="y">Rédaction de cahiers des charges et de briefs créatifs</li>
+        <li class="g">Pilotage de la création de contenus : vidéo, print, newsletters</li>
+        <li>Gestion et suivi budgétaire</li>
+        <li class="y">Pilotage de projets : rétroplanning, coordination, suivi</li>
+        <li class="g">Conception d'outils de communication B2B et B2C : plaquettes, affiches, visuels réseaux sociaux</li>
+        <li>Conception et pilotage de campagnes de communication nationales</li>
+        <li class="g">Conception de stands et d'expériences client sur des salons et événements nationaux</li>
         <li>Animation et accompagnement d'un réseau de franchisés</li>
-        <li>Pilotage de la création de contenus : vidéo, print, newsletters</li>
-        <li>Conception d'outils de communication B2B et B2C : plaquettes, affiches, visuels réseaux sociaux</li>
-        <li>Conception de supports graphiques, print et digital</li>
-        <li>Rédaction de contenus multisupports</li>
+        <li class="g">Rédaction de contenus multisupports</li>
         <li>Gestion de site web et veille concurrentielle</li>
       </ul>
       <p class="label rv" style="margin-top:34px">/mes softskills</p>
@@ -484,8 +469,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <div class="wrap parc">
     <div class="rv">
       <p class="label">/parcours</p>
-      <h2 class="h2 m" style="margin-top:12px">Six ans <em>de terrain<svg class="draw und dw pre" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 80 12, 110 6 S 170 4, 197 9"/></svg></em>.</h2>
-      <p style="margin-top:16px;max-width:34ch">De la stratégie aux événements nationaux, au sein d'un réseau de franchise.</p>
+      <h2 class="h2 m" style="margin-top:12px">Un parcours <em>polyvalent<svg class="draw und dw pre" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 80 12, 110 6 S 170 4, 197 9"/></svg></em>.</h2>
+      <p style="margin-top:16px;max-width:42ch">Depuis six ans, je pilote des projets de communication de A à Z, de la stratégie à la création, jusqu'au déploiement. Une vraie polyvalence qui me permet de faire le lien entre les équipes, les prestataires et les enjeux du terrain.</p>
     </div>
     <ol class="tl rv d1">
       <li>
@@ -500,6 +485,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
           <li>Conception d'outils de communication B2B et B2C (plaquettes, affiches, visuels réseaux sociaux…)</li>
           <li>Conception de stands et d'expériences client sur des événements nationaux : Salon de la franchise, Vendée Globe, Route du Rhum, Transat Café L'Or</li>
         </ul>
+      </li>
+      <li>
+        <div class="when">2024 → aujourd'hui</div>
+        <h3>Graphiste freelance</h3>
+        <p class="where">Auto-entrepreneur</p>
+        <ul class="d"><li>Création d'identités visuelles pour des indépendants : Chouquetz (pâtisserie), Plume (librairie)</li></ul>
       </li>
       <li>
         <div class="when">sept. 2024 → aujourd'hui</div>
@@ -606,17 +597,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <div class="wrap">
     <p class="label rv">/contact</p>
     <h2 class="h2 rv d1">N'hésitez pas à me <em>recontacter<svg class="draw und dw pre" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 2, 70 12, 105 6 S 170 3, 197 9"/></svg></em></h2>
-    <div class="rv d2"><a class="btn" href="mailto:l.connan44@gmail.com">Parlons-en ↗</a></div>
-    <div class="clinks rv d3">
-      <a href="mailto:l.connan44@gmail.com">l.connan44@gmail.com<svg class="draw dw pre" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 50 2, 90 11, 130 6 S 180 4, 198 7"/></svg></a>
-      <a href="tel:+33633359699">06 33 35 96 99<svg class="draw dw pre" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 40 10, 80 2, 120 7 S 170 9, 198 5"/></svg></a>
-      <a href="https://www.linkedin.com/in/louanconnan" target="_blank" rel="noopener">LinkedIn<svg class="draw dw pre" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 3, 100 10, 140 5 S 180 8, 198 6"/></svg></a>
+    <div class="cpills rv d2">
+      <a class="btn" href="mailto:l.connan44@gmail.com">l.connan44@gmail.com</a>
+      <a class="btn" href="tel:+33633359699">06 33 35 96 99</a>
+      <a class="btn" href="https://www.linkedin.com/in/louanconnan" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 Louan Connan · Challans, Vendée</span><span>Fait main, avec du bon café ☕</span></div></footer>
+
+<button class="snd idle" id="snd" type="button" aria-pressed="false" aria-label="Musique d'ambiance : activer ou couper le son">
+    <svg viewBox="0 0 20 20" fill="none" stroke="#16150f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="#e6e84f"/><path class="w" d="M13 7.5a3.6 3.6 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/><path class="x" d="M13 7l5 6M18 7l-5 6"/></svg>
+    <span id="sndt">musique</span>
+  </button>
 
 <div class="prog" aria-hidden="true"><span>SCROLL</span><span class="tr"><i id="progfill"></i></span></div>
 
@@ -821,12 +816,10 @@ function route(){
   else if (h.length > 1){ const t = document.getElementById(h.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 addEventListener('hashchange', route); route();
-function tick(){ const d = new Date(); $('#clock').textContent = 'Challans · ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); }
-tick(); setInterval(tick, 20000);
 
 /* ---------- projets (repris de l'ancien portfolio) ---------- */
 const PROJETS = [
- { slug:'gp-explorer-2', dossier:'GP Explorer 2', sub:'événement', carte:'assets/projets/gp-carte.jpg', visuel:'assets/projets/gp-visuel.jpg',
+ { slug:'gp-explorer-2', dossier:'GP Explorer', sub:'#Événementiel #PilotageDeProjet #National', carte:'assets/projets/gp-carte.jpg', visuel:'assets/projets/gp-visuel.jpg',
    alt:'Casque bleu floqué La Mie Câline et Mouv\' posé sur un pneu, dans un garage',
    cat:'Événementiel, campagne de communication', titre:'GP Explorer 2', sous:'Partenariat événementiel',
    marque:['Marque','La Mie Câline'], periode:'Septembre 2023', role:'Chargé de projet communication',
@@ -837,7 +830,7 @@ const PROJETS = [
    implication:['Prise de contact et rendez-vous préparatoires avec l\'agence organisatrice.','Présentation du projet à l\'équipe marketing afin de fédérer les équipes autour de l\'opération.','Étude de faisabilité logistique : production, livraison et approvisionnement sur site en lien avec un magasin franchisé.','Coordination de deux prestataires : une roue de la fortune digitale et un photobooth 360°.','Pilotage de la production de contenus sur site avec l\'agence social media partenaire.','Animation du stand le jour de l\'événement.'],
    resultats:[{n:'1,3 M',l:'de spectateurs simultanés au pic d\'audience sur Twitch'},{n:'60 000',l:'spectateurs présents sur le circuit'}] },
 
- { slug:'refonte-marque-employeur-franchise', dossier:'Marque employeur', sub:'franchise', carte:'assets/projets/plaquette-franchise-carte.jpg', visuel:'assets/projets/plaquette-franchise-visuel.jpg',
+ { slug:'refonte-marque-employeur-franchise', dossier:'Marque employeur', sub:'#Stratégie #Création', carte:'assets/projets/plaquette-franchise-carte.jpg', visuel:'assets/projets/plaquette-franchise-visuel.jpg',
    alt:'Visuel de la plaquette franchise La Mie Câline : « Un apport seul ne concrétise pas un projet mais… l\'accompagnement de notre siège favorise son lancement. »',
    cat:'Gestion de projet, création', titre:'Refonte de la marque employeur franchise', sous:'Accompagnement stratégique et déclinaison des supports',
    marque:['Marque','La Mie Câline'], periode:'2026', role:'Chargé de projet communication',
@@ -849,7 +842,7 @@ const PROJETS = [
    resultats:[],
    flip:{ titre:'Feuilleter la plaquette', intro:'Découvrez la plaquette de présentation de la franchise, conçue à partir de la nouvelle ligne éditoriale.', pdf:'assets/plaquette-franchise/plaquette-franchise.pdf', fichier:'Plaquette-franchise-La-Mie-Caline.pdf', pages:[1,2,3,4,5,6,7,8,9,10].map(n => `assets/plaquette-franchise/page-${n}.jpg`) } },
 
- { slug:'djilsi-parc-asterix', dossier:'Djilsi × Astérix', sub:'influence', carte:'assets/projets/dj-carte.jpg', visuel:'assets/projets/dj-visuel.jpg',
+ { slug:'djilsi-parc-asterix', dossier:'Djilsi x Astérix x LMC', sub:'#Événementiel #PilotageDeProjet #National', carte:'assets/projets/dj-carte.jpg', visuel:'assets/projets/dj-visuel.jpg',
    alt:'Triporteur La Mie Câline distribuant des Cookiz aux visiteurs du Parc Astérix',
    cat:'Campagne d\'influence, événementiel', titre:'La Mie Câline x Djilsi', sous:'Partenariat créateur de contenu',
    marque:['Marque','La Mie Câline'], periode:'Septembre, rentrée scolaire', role:'Chargé de projet communication',
@@ -861,7 +854,7 @@ const PROJETS = [
    resultats:[{n:'< 30 min',l:'pour l\'écoulement du stock de Super Cookiz'},{n:'+1 M',l:'de vues sur la publication concours'},{n:'Sponsor unique',l:'de l\'avant-première'}],
    texte:'Sur place : 1 000 fans du créateur et 100 invités VIP.' },
 
- { slug:'cest-quoi-ton-job', dossier:'C\'est quoi ton job ?', sub:'vidéo', carte:'assets/projets/cqtj-carte.jpg', visuel:'assets/projets/cqtj-visuel.jpg',
+ { slug:'cest-quoi-ton-job', dossier:'C\'est quoi ton job', sub:'#Conception #Vidéo', carte:'assets/projets/cqtj-carte.jpg', visuel:'assets/projets/cqtj-visuel.jpg',
    alt:'Aurélien, agent de nettoyage industriel, bras croisés dans l\'atelier de production Monts Fournil',
    cat:'Communication interne, recrutement, vidéo', titre:'C\'est quoi ton job ?', sous:'Reportage vidéo en immersion',
    marque:['Marque','La Mie Câline'], periode:'Janvier 2026', role:'Chargé de projet communication',
@@ -872,7 +865,7 @@ const PROJETS = [
    implication:['Cadrage du projet avec les ressources humaines et la direction autour du double enjeu recrutement et communication interne.','Présentation du projet à Aurélien et à son responsable, puis organisation du tournage.','Construction d\'un rétroplanning de production.','Recherches préalables pour comprendre le métier et définir une ligne éditoriale.','Tournage en immersion sur un week-end complet.','Montage, présentation aux parties prenantes et diffusion.'],
    resultats:[], video:{ href:'https://www.youtube.com/watch?v=8_Rl0GyXDmw', txt:'Voir la vidéo sur YouTube' } },
 
- { slug:'signaletique-monts-fournil', dossier:'Signalétique', sub:'Monts Fournil', carte:'assets/projets/sig-carte.jpg', visuel:'assets/projets/sig-visuel.jpg',
+ { slug:'signaletique-monts-fournil', dossier:'Signalétique', sub:'#Conception #Création', carte:'assets/projets/sig-carte.jpg', visuel:'assets/projets/sig-visuel.jpg',
    alt:'Entrée du siège de Saint-Jean-de-Monts avec les nouvelles enseignes Monts Fournil et La Mie Câline',
    cat:'Coordination de projet, identité de marque', titre:'Signalétique Monts Fournil', sous:'Nouvelles enseignes du siège',
    marque:['Marque','Monts Fournil, La Mie Câline'], periode:'Juin 2025', role:'Coordination',
@@ -883,7 +876,7 @@ const PROJETS = [
    implication:['Prise des briefs.','Briefing de l\'enseigniste (PLP).','Coordination des équipes concernées : maintenance, sécurité, environnement, direction, communication et enseigniste.','Pilotage et validation des bons à tirer jusqu\'à la réalisation sur le terrain.','Coordination lors de l\'installation.'],
    resultats:[] },
 
- { slug:'chouquetz', dossier:'Chouquetz', sub:'freelance', carte:'assets/projets/chq-carte.jpg', visuel:'assets/projets/chq-visuel.jpg',
+ { slug:'chouquetz', dossier:'Chouquetz', sub:'#Conception #Création #AutoEntreprise', carte:'assets/projets/chq-carte.jpg', visuel:'assets/projets/chq-visuel.jpg',
    alt:'Chouquettes et tartelettes aux fraises, avec le logotype Chouquetz',
    cat:'Identité graphique, freelance', titre:'Chouquetz', sous:'Création d\'identité visuelle',
    marque:['Client','Chouquetz (Manon, indépendante)'], periode:'Janvier 2025', role:'Création de l\'identité visuelle',
@@ -895,7 +888,7 @@ const PROJETS = [
    implication:['Recueil du brief avec la cliente.','Étude du positionnement et de la concurrence.','Création de plusieurs pistes de logotype.','Sélection, avec la cliente, du logotype le plus fidèle à son identité.','Gestion administrative de la mission (devis, facturation).'],
    resultats:[] },
 
- { slug:'basket-go', dossier:'Basket Go', sub:'association', carte:'assets/projets/bg-carte.jpg', visuel:'assets/projets/bg-visuel.jpg',
+ { slug:'basket-go', dossier:'Basket Go', sub:'#Événementiel #Management #Création', carte:'assets/projets/bg-carte.jpg', visuel:'assets/projets/bg-visuel.jpg',
    alt:'Logo La Mie Câline Basket Go, tournoi national U15, sur fond jaune',
    cat:'Engagement associatif, événementiel', titre:'La Mie Câline Basket Go', sous:'Vice-président du tournoi national U15',
    marque:['Association','La Mie Câline Basket Go'], periode:'Depuis 2023', role:'Vice-président depuis fin 2024',
@@ -909,7 +902,7 @@ const PROJETS = [
    texte:'Soit environ 10 000 participants par an, et plus de 2 000 spectateurs lors des finales.',
    video:{ href:'https://www.youtube.com/watch?v=EC-liumhsfY', txt:'Voir la dernière vidéo de l\'événement sur YouTube' } },
 
- { slug:'memoire-de-recherche', dossier:'Mémoire', sub:'recherche', carte:'assets/projets/memoire-recherche-carte.jpg', visuel:'assets/projets/memoire-recherche-visuel.jpg',
+ { slug:'memoire-de-recherche', dossier:'Mémoire de recherche', sub:'#Conception #Rédaction', carte:'assets/projets/memoire-recherche-carte.jpg', visuel:'assets/projets/memoire-recherche-visuel.jpg',
    alt:'Visuel « Mémoire de recherche » en lettres blanches sur fond gris foncé',
    cat:'Recherche, médias audiovisuels', titre:'Mémoire de recherche', sous:'Télévision, YouTube et Twitch',
    marque:['Établissement','Audencia SciencesCom, Nantes (alternance, promotion 2020-2022)'], periode:'2022, édition revue en 2026', role:'Auteur, sous le tutorat de Tanguy Bizien',
@@ -948,7 +941,7 @@ function renderProject(i){
     <div class="btns"><a class="btn ghost" href="${p.flip.pdf}" download="${p.flip.fichier}">Télécharger le PDF</a></div>`;
   if (p.doc) extra += `<h3>${p.doc.titre}</h3><p>${p.doc.intro}</p><div class="btns"><a class="btn" href="${p.doc.pdf}" target="_blank" rel="noopener">Ouvrir le mémoire ↗</a><a class="btn ghost" href="${p.doc.pdf}" download="${p.doc.fichier}">Télécharger (${p.doc.info})</a></div>`;
   return `<div class="pw-visuel"><img src="${p.visuel}" alt="${p.alt}"></div>
-    <p class="pw-cat">${p.cat}</p><h2 id="pw-title">${p.titre}</h2><p class="sous">${p.sous}</p>
+    <p class="pw-cat">${p.cat}</p><h2 id="pw-title">${p.titre}</h2><p class="sous">${p.sous}</p><p class="hash">${p.sub}</p>
     <div class="meta"><div><b>${p.marque[0]}</b>${p.marque[1]}</div><div><b>Période</b>${p.periode}</div><div><b>Mon rôle</b>${p.role}</div></div>
     <p class="chapo">${p.chapo}</p>${secs}${impl}${res}${note}${extra}
     <div class="pw-nav"><button type="button" data-go="${(i + PROJETS.length - 1) % PROJETS.length}">← ${pv.dossier}</button><button type="button" data-go="${(i + 1) % PROJETS.length}">${nx.dossier} →</button></div>`;
