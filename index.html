@@ -108,11 +108,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo{font-family:var(--serif);font-size:1.9rem;text-decoration:none;line-height:1;display:inline-flex;align-items:center;gap:8px;justify-self:start}
 .logo b{width:14px;height:14px;background:var(--lemon);border:2px solid var(--ink);display:inline-block;transition:transform .4s}
 .logo:hover b{transform:rotate(180deg) scale(1.2)}
+.aside{justify-self:end;display:flex;align-items:center;gap:clamp(12px,1.6vw,18px);font-size:.78rem}
+.sep{width:2px;height:1.2em;background:var(--ink);flex:none}
 .nav ul{list-style:none;display:flex;gap:clamp(14px,2.6vw,34px);font-size:.78rem}
-.nav li a{text-decoration:none;position:relative;padding:4px 0;display:inline-block}
-.nav li a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--lemon);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.nav li a:hover{animation:wiggle .5s}
-.nav li a:hover::after,.nav li a.on::after{transform:scaleX(1)}
+.nav :is(li,.aside) a{text-decoration:none;position:relative;padding:4px 0;display:inline-block}
+.nav :is(li,.aside) a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--lemon);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav :is(li,.aside) a:hover{animation:wiggle .5s}
+.nav :is(li,.aside) a:hover::after,.nav :is(li,.aside) a.on::after{transform:scaleX(1)}
 .snd{position:fixed;left:16px;bottom:58px;z-index:60;display:inline-flex;align-items:center;gap:7px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 9px;font-size:.72rem;font-weight:500;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s;box-shadow:2px 2px 0 var(--ink)}
 .snd svg{width:18px;height:18px}
 .snd:hover{transform:translate(-1px,-1px) rotate(-2deg);background:var(--lemon)}
@@ -327,7 +329,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media (max-width:640px){
   :root{--bar:74px}
   .nav .in{grid-template-columns:1fr auto;grid-template-rows:auto auto;height:auto;padding:8px 0 6px;row-gap:2px}
-  .nav nav{grid-column:1/-1;grid-row:2}
+  .nav nav{grid-column:1/2;grid-row:2}
+  .aside{grid-column:2;grid-row:2;font-size:.68rem;gap:8px;white-space:nowrap}
   .nav ul{justify-content:space-between;font-size:.68rem;gap:6px;white-space:nowrap}
   .snd{left:8px;bottom:50px}
   .logo{font-size:1.6rem}
@@ -387,10 +390,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <li><a href="#apropos">à propos</a></li>
         <li><a href="#parcours">parcours</a></li>
         <li><a href="#portfolio">mes projets</a></li>
-        <li><a href="#lettre-de-recommandation">lettre<span class="lg"> de recommandation</span></a></li>
         <li><a href="#contact">contact</a></li>
       </ul>
     </nav>
+    <div class="aside"><span class="sep" aria-hidden="true"></span><a href="#lettre-de-recommandation">lettre<span class="lg"> de recommandation</span></a></div>
   </div>
 </header>
 
@@ -799,7 +802,7 @@ function onScroll(){
   fill.style.setProperty('--p', (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%');
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const links = $$('.nav li a');
+const links = $$('.nav nav a, .nav .aside a');
 const MAP = { apropos:'#apropos', parcours:'#parcours', formation:'#parcours', portfolio:'#portfolio', outils:'#portfolio', contact:'#contact' };
 const secIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && !$('#home').hidden) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === MAP[e.target.id]));
