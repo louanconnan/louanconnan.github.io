@@ -250,6 +250,17 @@ button.box-b:hover{background:var(--lemon)}
 .pal-status b{color:var(--lemon)}
 
 /* ============ lettre ============ */
+.legal{max-width:860px}
+.legal .back{display:block;width:max-content;margin-bottom:22px}
+.legal-body{padding:clamp(18px,3vw,34px);display:grid;gap:6px}
+.legal-body h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1;margin-top:18px}
+.legal-body h3:first-child{margin-top:0}
+.legal-body p{max-width:70ch;font-size:.88rem}
+.legal-body a{text-underline-offset:3px}
+.legal-body a:hover{background:var(--lemon)}
+footer a{text-underline-offset:3px}
+footer a:hover{background:var(--lemon)}
+#mentions-page{padding-top:calc(var(--bar) + 44px);min-height:100svh}
 #lettre-page{padding-top:calc(var(--bar) + 44px);min-height:100svh}
 .lettre-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,80px);align-items:center}
 
@@ -514,7 +525,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <li>
         <div class="when">2024 → aujourd'hui</div>
         <h3>Graphiste freelance</h3>
-        <p class="where">Auto-entrepreneur</p>
+        <p class="where">Identités visuelles pour des indépendants</p>
         <ul class="d"><li>Création d'identités visuelles pour des indépendants : Chouquetz (pâtisserie), Plume (librairie)</li></ul>
       </li>
       <li>
@@ -616,6 +627,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- ======== MENTIONS LÉGALES (page cachée, ouverte depuis le footer) ======== -->
+<section class="block" id="mentions-page" hidden>
+  <div class="wrap legal">
+    <a class="back" href="#top">← Retour au site</a>
+    <p class="label">/mentions légales</p>
+    <h2 class="h2 m" style="margin:12px 0 28px">Mentions <em>légales<svg class="draw und dw pre" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 75 12, 105 6 S 165 5, 197 8"/></svg></em>.</h2>
+    <div class="win">
+      <div class="win-bar"><span class="box-b" aria-hidden="true"></span><span class="t">Mentions.txt</span></div>
+      <div class="legal-body">
+        <h3>Éditeur et directeur de la publication</h3>
+        <p>Louan Connan, à titre personnel. Ce site est un CV en ligne : il n'a pas d'activité commerciale.<br>Contact : <a href="mailto:l.connan44@gmail.com">l.connan44@gmail.com</a></p>
+        <h3>Hébergement</h3>
+        <p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+        <h3>Données personnelles</h3>
+        <p>Ce site ne collecte aucune donnée personnelle : pas de formulaire, pas d'outil de statistiques, pas de publicité et aucun cookie de suivi. Le seul élément conservé, sur l'appareil du visiteur uniquement, est le choix d'activer ou de couper la musique d'ambiance.</p>
+        <h3>Propriété intellectuelle</h3>
+        <p>Les textes, visuels et réalisations présentés sont ceux de Louan Connan, sauf mention contraire. Les marques et logos cités (La Mie Câline, Monts Fournil et autres) appartiennent à leurs propriétaires respectifs et sont présentés à titre de références professionnelles.</p>
+        <h3>Liens externes</h3>
+        <p>Ce site renvoie vers des sites tiers (LinkedIn, YouTube). Leur contenu et leurs pratiques ne relèvent pas de la responsabilité de l'éditeur.</p>
+        <h3>Crédits</h3>
+        <p>Polices Instrument Serif, Roboto Mono et Over the Rainbow, sous licence SIL Open Font License. Dernière mise à jour : décembre 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======== 6. CONTACT ======== -->
 <section class="block contact" id="contact">
   <svg class="plane" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30L60 6 40 58 28 38z"/><path d="M28 38L60 6"/><path class="y" d="M4 50c8 2 12-4 18 0M8 58c6 1 9-3 14 0"/></svg>
@@ -667,7 +704,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Louan Connan · Challans, Vendée</span><span>Fait main, avec du bon café ☕</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Louan Connan · Challans, Vendée · <a href="#mentions-legales">Mentions légales</a></span><span>Fait main, avec du bon café ☕</span></div></footer>
 
 <button class="snd idle" id="snd" type="button" aria-pressed="false" aria-label="Musique d'ambiance : activer ou couper le son">
     <svg viewBox="0 0 20 20" fill="none" stroke="#16150f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="#e6e84f"/><path class="w" d="M13 7.5a3.6 3.6 0 0 1 0 5M15.5 5a7 7 0 0 1 0 10"/><path class="x" d="M13 7l5 6M18 7l-5 6"/></svg>
@@ -869,11 +906,13 @@ Object.keys(MAP).forEach(id => { const el = document.getElementById(id); if (el)
 
 /* ---------- la lettre de recommandation : page cachée, ouverte depuis le header ---------- */
 const homeEl = $('#home'), lettreEl = $('#lettre-page'), baseTitle = document.title;
+const mentionsEl = $('#mentions-page');
+const VIEWS = { '#lettre-de-recommandation': [lettreEl, 'Lettre de recommandation · Louan Connan'], '#mentions-legales': [mentionsEl, 'Mentions légales · Louan Connan'] };
 function route(){
-  const h = location.hash, isL = h === '#lettre-de-recommandation';
-  homeEl.hidden = isL; lettreEl.hidden = !isL;
-  document.title = isL ? 'Lettre de recommandation · Louan Connan' : baseTitle;
-  if (isL){ scrollTo(0, 0); links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === h)); }
+  const h = location.hash, v = VIEWS[h];
+  homeEl.hidden = !!v; lettreEl.hidden = !(v && v[0] === lettreEl); mentionsEl.hidden = !(v && v[0] === mentionsEl);
+  document.title = v ? v[1] : baseTitle;
+  if (v){ scrollTo(0, 0); links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === h)); }
   else if (h.length > 1){ const t = document.getElementById(h.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 addEventListener('hashchange', route); route();
@@ -937,7 +976,7 @@ const PROJETS = [
    implication:['Prise des briefs.','Briefing de l\'enseigniste (PLP).','Coordination des équipes concernées : maintenance, sécurité, environnement, direction, communication et enseigniste.','Pilotage et validation des bons à tirer jusqu\'à la réalisation sur le terrain.','Coordination lors de l\'installation.'],
    resultats:[] },
 
- { slug:'chouquetz', dossier:'Chouquetz', sub:'#Conception #Création #AutoEntreprise', carte:'assets/projets/chq-carte.jpg', visuel:'assets/projets/chq-visuel.jpg',
+ { slug:'chouquetz', dossier:'Chouquetz', sub:'#Conception #Création', carte:'assets/projets/chq-carte.jpg', visuel:'assets/projets/chq-visuel.jpg',
    alt:'Chouquettes et tartelettes aux fraises, avec le logotype Chouquetz',
    cat:'Identité graphique, freelance', titre:'Chouquetz', sous:'Création d\'identité visuelle',
    marque:['Client','Chouquetz (Manon, indépendante)'], periode:'Janvier 2025', role:'Création de l\'identité visuelle',
