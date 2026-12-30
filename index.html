@@ -316,6 +316,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pw-nav button{background:none;border:0;text-decoration:underline;text-underline-offset:4px}
 .pw-nav button:hover{background:var(--lemon)}
 
+
+/* ============ dessine-moi un mouton ============ */
+.mouton-head{display:grid;gap:12px;margin-bottom:clamp(22px,3.5vw,36px)}
+.paint{max-width:940px;margin:0 auto}
+.ptools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--paper2)}
+.pgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pend{margin-left:auto}
+.pbtn{border:2px solid var(--ink);background:var(--paper);padding:5px 12px;font-size:.78rem;transition:transform .2s cubic-bezier(.3,1.7,.5,1),background .15s}
+.pbtn:hover:not(:disabled){transform:translateY(-2px);background:var(--lemon)}
+.pbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+.pbtn.sz{width:34px;height:30px;padding:0;display:grid;place-items:center}
+.pbtn.sz i{display:block;width:var(--d);height:var(--d);border-radius:50%;background:currentColor}
+.sw{width:26px;height:26px;border:2px solid var(--ink);background:var(--c);padding:0;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.sw:hover{transform:translateY(-2px) rotate(-4deg)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper2),0 0 0 4px var(--ink)}
+.cbox{position:relative;background:#fffdf5}
+.cbox canvas{display:block;width:100%;height:auto;aspect-ratio:12/7;touch-action:none;cursor:crosshair}
+.phint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;font-family:var(--hand);font-size:clamp(1.8rem,5vw,3.4rem);color:rgba(31,90,63,.32);transition:opacity .4s}
+.phint.off{opacity:0}
+@media (max-width:640px){.pend{margin-left:0}.ptools{gap:8px 14px;padding:8px 10px}.pbtn{padding:4px 9px}}
+
 /* ============ responsive ============ */
 @media (max-width:900px){
   .about,.parc,.lettre-wrap{grid-template-columns:1fr}
@@ -604,6 +626,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <a class="btn" href="mailto:l.connan44@gmail.com">l.connan44@gmail.com</a>
       <a class="btn" href="tel:+33633359699">06 33 35 96 99</a>
       <a class="btn" href="https://www.linkedin.com/in/louanconnan" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======== DESSINE-MOI UN MOUTON ======== -->
+<section class="block" id="mouton">
+  <div class="wrap">
+    <div class="mouton-head">
+      <p class="label rv">/pause créative</p>
+      <h2 class="h2 rv d1">Dessine-moi un <em>mouton<svg class="draw und dw pre" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 3, 60 12, 100 7 S 160 4, 197 8"/></svg></em>.</h2>
+      <p class="rv d2">Un crayon, quelques couleurs, une gomme : à toi de jouer.</p>
+    </div>
+    <div class="win paint rv d2">
+      <div class="win-bar"><span class="box-b" aria-hidden="true"></span><span class="t">Mouton.paint</span></div>
+      <div class="ptools" role="toolbar" aria-label="Outils de dessin">
+        <div class="pgroup" role="group" aria-label="Outil">
+          <button type="button" class="pbtn" data-tool="pencil" aria-pressed="true">✎ Crayon</button>
+          <button type="button" class="pbtn" data-tool="eraser" aria-pressed="false">▭ Gomme</button>
+        </div>
+        <div class="pgroup" role="group" aria-label="Couleur" id="pcolors"></div>
+        <div class="pgroup" role="group" aria-label="Taille du trait">
+          <button type="button" class="pbtn sz" data-size="2" aria-pressed="false" aria-label="Trait fin"><i style="--d:3px"></i></button>
+          <button type="button" class="pbtn sz" data-size="5" aria-pressed="true" aria-label="Trait moyen"><i style="--d:7px"></i></button>
+          <button type="button" class="pbtn sz" data-size="12" aria-pressed="false" aria-label="Trait épais"><i style="--d:13px"></i></button>
+        </div>
+        <div class="pgroup pend">
+          <button type="button" class="pbtn" id="pundo" disabled>↶ Annuler</button>
+          <button type="button" class="pbtn" id="pclear">Tout effacer</button>
+          <button type="button" class="pbtn" id="psave">Enregistrer</button>
+        </div>
+      </div>
+      <div class="cbox">
+        <canvas id="paper" width="1200" height="700" role="img" aria-label="Zone de dessin : dessine avec la souris ou le doigt"></canvas>
+        <div class="phint" id="paperhint" aria-hidden="true">dessine ici…</div>
+      </div>
+      <div class="win-status"><span id="pstatus2">Crayon · moyen</span><span>souris, doigt ou stylet</span></div>
     </div>
   </div>
 </section>
@@ -1014,6 +1072,59 @@ const showTool = i => { $$('.tool', tb).forEach((b, k) => b.classList.toggle('se
 tb.addEventListener('mouseover', e => { const b = e.target.closest('.tool'); if (b) showTool(+b.dataset.i); });
 tb.addEventListener('focusin', e => { const b = e.target.closest('.tool'); if (b) showTool(+b.dataset.i); });
 tb.addEventListener('click', e => { const b = e.target.closest('.tool'); if (b) showTool(+b.dataset.i); });
+
+/* ---------- dessine-moi un mouton : petit Paint ---------- */
+(() => {
+  const cv = $('#paper'), ctx = cv.getContext('2d'), hint = $('#paperhint'), undoBtn = $('#pundo');
+  const W = cv.width, H = cv.height;
+  const COLORS = ['#16150f', '#1f5a3f', '#e6e84f', '#2b4cff', '#e8472e', '#f08cc0', '#8a5a2b', '#8fbf9b'];
+  const NAMES = ['encre', 'vert sapin', 'jaune citron', 'bleu', 'rouge', 'rose', 'marron', "vert d'eau"];
+  let tool = 'pencil', color = COLORS[0], size = 5, drawing = false, last = null;
+  const undo = [];
+  const colors = $('#pcolors');
+  colors.innerHTML = COLORS.map((c, i) => `<button type="button" class="sw" style="--c:${c}" data-c="${c}" aria-pressed="${i === 0}" aria-label="Couleur ${NAMES[i]}"></button>`).join('');
+  const status = () => { $('#pstatus2').textContent = (tool === 'eraser' ? 'Gomme' : 'Crayon') + ' · ' + (size <= 2 ? 'fin' : size >= 12 ? 'épais' : 'moyen'); };
+  const press = (sel, on) => $$(sel).forEach(b => b.setAttribute('aria-pressed', String(on(b))));
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const pos = e => { const r = cv.getBoundingClientRect(), k = W / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k, k }; };
+  const snap = () => { undo.push(ctx.getImageData(0, 0, W, H)); if (undo.length > 12) undo.shift(); undoBtn.disabled = false; };
+  const style = k => {
+    ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = (tool === 'eraser' ? size * 3 : size) * k;
+  };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    cv.setPointerCapture(e.pointerId); snap(); drawing = true;
+    const p = pos(e); last = p; style(p.k);
+    ctx.beginPath(); ctx.arc(p.x, p.y, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill();
+    hint.classList.add('off'); e.preventDefault();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])){
+      const p = pos(ev); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+    }
+  });
+  const end = () => { drawing = false; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  $$('.pbtn[data-tool]').forEach(b => b.addEventListener('click', () => { tool = b.dataset.tool; press('.pbtn[data-tool]', x => x === b); status(); }));
+  $$('.pbtn[data-size]').forEach(b => b.addEventListener('click', () => { size = +b.dataset.size; press('.pbtn[data-size]', x => x === b); status(); }));
+  colors.addEventListener('click', e => {
+    const b = e.target.closest('.sw'); if (!b) return;
+    color = b.dataset.c; tool = 'pencil';
+    press('.sw', x => x === b); press('.pbtn[data-tool]', x => x.dataset.tool === 'pencil'); status();
+  });
+  undoBtn.addEventListener('click', () => { const s = undo.pop(); if (s) ctx.putImageData(s, 0, 0); undoBtn.disabled = !undo.length; });
+  $('#pclear').addEventListener('click', () => { snap(); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); hint.classList.remove('off'); });
+  $('#psave').addEventListener('click', () => {
+    try {
+      const t = document.createElement('canvas'); t.width = W; t.height = H;
+      const c = t.getContext('2d'); c.fillStyle = '#fffdf5'; c.fillRect(0, 0, W, H); c.drawImage(cv, 0, 0);
+      t.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mon-mouton.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+    } catch (_) {}
+  });
+})();
 
 /* ---------- musique lo-fi : bouton du header (le navigateur exige un premier geste pour lancer le son) ---------- */
 const snd = $('#snd'), sndt = $('#sndt');
